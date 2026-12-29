@@ -1,0 +1,11 @@
+[
+{"Land": "Scotland", "Years": 3, "Wood": "oak casks", "Most": 700, "More": "the word is whisky", "Law": "scotch"},
+{"Land": "England", "Years": 3, "Wood": "wooden casks", "Most": 700, "More": "name under appeal", "Law": "english"},
+{"Land": "Ireland", "Years": 3, "Wood": "wooden casks", "More": "the word is whiskey", "Law": "irish"},
+{"Land": "European Union", "Years": 3, "Wood": "wooden casks", "Most": 700, "Law": "eu"},
+{"Land": "Canada", "Years": 3, "Wood": "small wood", "Most": 700, "Law": "canada"},
+{"Land": "Australia", "Years": 2, "Wood": "wood", "Law": "australia"},
+{"Land": "United States, straight", "Years": 2, "Wood": "charred new oak", "More": "corn whisky apart", "Law": "us"},
+{"Land": "United States, whisky", "Wood": "oak barrels", "More": "no least time", "Law": "us"},
+{"Land": "India", "Wood": "none asked", "More": "unless it says matured", "Law": "india"}
+]

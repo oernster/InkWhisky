@@ -1,0 +1,8 @@
+{
+  "id": "inkwhisky",
+  "name": "InkWhisky",
+  "description": "A companion to whisky: distilleries of the world on maps, grain to glass, stills cut open, casks and what time does in them, words for the nose, kinds and laws, Barnard's engravings, history and a small laboratory.",
+  "application": "inkwhisky",
+  "qtfb": true,
+  "supportsRotation": true
+}

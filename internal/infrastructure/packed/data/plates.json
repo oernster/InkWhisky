@@ -1,0 +1,14 @@
+[
+{"ID": "ardbeg", "Now": "ardbeg-distillery-islay-geograph-org-uk-4150964", "Working": true, "Distillery": "ardbeg-distillery"},
+{"ID": "bandon", "Shut": 1929, "Distillery": "bandon-distillery"},
+{"ID": "ben-wyvis", "Shut": 1977, "Distillery": "ben-wyvis-distillery"},
+{"ID": "bow-street", "Now": "jameson-distillery-2", "Shut": 1971, "Distillery": "jameson-distillery-bow-st"},
+{"ID": "bowmore", "Now": "morrison-bowmore-islay", "Working": true, "Distillery": "bowmore-distillery"},
+{"ID": "dundashill", "Shut": 1902},
+{"ID": "glenugie", "Shut": 1983, "Distillery": "glenugie-distillery"},
+{"ID": "john-s-lane", "Shut": 1976},
+{"ID": "north-mall", "Shut": 1920, "Distillery": "north-mall-distillery"},
+{"ID": "port-dundas", "Shut": 2010},
+{"ID": "royal-lochnagar", "Working": true, "Distillery": "royal-lochnagar-distillery"},
+{"ID": "watercourse", "Shut": 1975, "Distillery": "watercourse-distillery"}
+]
