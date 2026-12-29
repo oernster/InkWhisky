@@ -234,18 +234,19 @@ func (b *Book) distillery(id string) (leaves.Leaf, bool) {
 	if _, counted := d.Pots(); counted {
 		ways = append(ways, "page/most")
 	}
-	var foot []leaves.Button
+	var first, foot []leaves.Button
 	if len(b.Bottles.Of(id)) > 0 {
-		foot = append(foot, way("Its bottlings", Distilleries, BottlesView, id))
+		first = append(first, way("Its bottlings", Distilleries, BottlesView, id))
 	}
 	if near := b.Distilleries.Near(*d); len(near) > 0 {
 		foot = append(foot, way("Compare", Distilleries, CompareView, compared(append(trade.List{*d}, near[:min(mostCompared-1, len(near))]...))))
 	}
+	foot = append(foot, b.goesTo("Yours", id))
 	credit := "Words: " + wiki + "."
 	if len(t.Photographs) > 0 {
 		credit += " " + b.pages.Credit(nil, t.Photographs[0])
 	}
-	return b.own(distillery, t, b.all(distillery), b.laid(t, leaves.Leaf{Title: t.Name, Kind: compendium.Sourced, Credit: credit, Foot: foot}, known, ways...)), true
+	return b.own(distillery, t, b.all(distillery), b.laid(t, leaves.Leaf{Title: t.Name, Kind: compendium.Sourced, Credit: credit, Foot: foot}, known, first, ways...)), true
 }
 
 // gone is the line of the lists on a distillery that closed; nil where they have none.

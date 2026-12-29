@@ -16,7 +16,7 @@ reader's own shelf may well be missing.
 **Nobody learns to distil from it.** A still is explained in outline, with no measure, heat, time or strength. Readers who only want to
 understand the craft get less detail for it.
 
-**No push to drink and no word on how much is safe.** There are no scores, tallies or reminders. The customs are described
+**No push to drink and no word on how much is safe.** The app gives no scores, keeps no tallies and reminds nobody. The customs are described
 without a recipe. Questions of health are left unanswered.
 
 **Slavery, fires and poverty stand among the inventions.** The sentences on them are kept whole. The history is a harder read for it.
@@ -101,7 +101,29 @@ to one question need a sentence each.
 
 **Two proofs, never one.** The measure of the United States and the old British one share a word and not a scale, so the word never stands alone. The pages read more heavily for it.
 
+## What the reader writes
+
+**A section marked as the reader's own.** What is written there is not checked and never mixed with what the app holds. A slip in a note stays a slip.
+
+**Nothing is added up.** No page says how many notes there are, how often or how much. A reader who would like to know has to count.
+
+**A bottle is open, closed or empty.** How much is left is never drawn, because a level that falls is a tally of drinking. The shelf cannot tell a full bottle from one nearly gone.
+
+**What was paid is words, not a figure.** "A gift" fits as well as a price. Nothing can be summed or compared by it.
+
+**Words are chosen from a list, with the pen beside it.** The list is the app's own and no standard. Two readers will not mean the same by one of its words.
+
+**A distillery is found by its first letter or written in.** Two taps lead to any of them. One that the app does not hold keeps its name, yet it has no place on the map and no page behind it.
+
+**The map of the reader's shows whole countries.** Marks close together lie on one another there and only the ones listed beside it carry a number. A close-up would have shown some and hidden the rest.
+
+**Side by side without a verdict.** Notes stand next to one another and the reader decides. A rating nobody gave is not a low one; it reads as not written down.
+
+**A copy brought in adds only what is new.** Nothing on the tablet is replaced; an entry that has changed since comes in beside the one here. The reader is left with two to sort out. Pages of notes are not part of a copy.
+
 ## Size and the network
 
 **Everything but the full articles is built in.** Every subject, picture and instrument opens without Wi-Fi. The app
 takes tens of megabytes on the tablet; an article has to be fetched once before it can be read offline.
+
+**The app does not run while it is closed.** It can remind nobody of anything, which here is as it should be.

@@ -28,7 +28,7 @@ func BenchmarkPages(b *testing.B) {
 	size := look.Size()
 	panel := make([]byte, qtfb.Bytes(size))
 	for _, s := range shot.All(testkit.Book()) {
-		d := s.Desk(testkit.Book(), log.Default())
+		d := s.Desk(testkit.Held(), testkit.Now, log.Default())
 		for l, turn := range map[surface.Layout]qtfb.Turn{surface.Portrait: qtfb.TurnNone, surface.Landscape: qtfb.TurnLeft} {
 			b.Run(fmt.Sprintf("%s/%s", s.Name, l), func(b *testing.B) {
 				for b.Loop() {

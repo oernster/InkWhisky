@@ -1,5 +1,5 @@
-// Package application is what InkWhisky tells: a book of twelve subjects over what is built in, each subject in
-// files of its own.
+// Package application is what InkWhisky tells: a book of twelve subjects over what is built in and one of the
+// reader's own, each subject in files of its own.
 package application
 
 import (
@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"remarkablepro-common/application/compendium"
+	"remarkablepro-common/application/diary"
 	"remarkablepro-common/application/leaves"
 	"remarkablepro-common/domain/almanac"
 	"remarkablepro-common/domain/countries"
@@ -39,6 +40,7 @@ const (
 	Barnard
 	History
 	Laboratory
+	Mine
 )
 
 // The sorts of the things.
@@ -161,12 +163,14 @@ type Book struct {
 	Held
 	pages   compendium.Pages
 	history *compendium.History
+	mine    *diary.Diary
+	houses  map[string]*trade.Distillery // the distilleries by their names in small letters
 	today   func() dates.Date
 }
 
-// New is the app over what is built in.
-func New(held Held, today func() dates.Date) *Book {
-	b := &Book{Held: held, today: today}
+// New is the app over what is built in and what the reader has written down.
+func New(held Held, keeps diary.Deps) *Book {
+	b := &Book{Held: held, today: keeps.Today}
 	b.pages = compendium.Pages{Of: held.Almanac, Rooms: rooms}
 	h := b.told()
 	b.pages.Homes = h.Stands()
@@ -175,6 +179,7 @@ func New(held Held, today func() dates.Date) *Book {
 	}
 	h.Pages = b.pages
 	b.history = h.Opened()
+	b.houses, b.mine = b.byName(), b.diary(keeps)
 	return b
 }
 
@@ -217,7 +222,7 @@ var homes = map[string]compendium.Home{
 	plate:      home("the engraving", Barnard, plateView, "His round", opened(Barnard)),
 }
 
-var subjects = []string{"World", "Distilleries", "Grain to glass", "Stills", "Casks", "Time in wood", "Science", "Nose and glass", "Kinds and laws", "Barnard's round", "History", "Laboratory"}
+var subjects = []string{"World", "Distilleries", "Grain to glass", "Stills", "Casks", "Time in wood", "Science", "Nose and glass", "Kinds and laws", "Barnard's round", "History", "Laboratory", "My whisky"}
 
 // Subjects are the names of the subjects.
 func (*Book) Subjects() []string { return subjects }
@@ -245,6 +250,7 @@ func (b *Book) Leaf(at leaves.Link, set dials.Set) (leaves.Leaf, bool) {
 	if !has {
 		return leaves.Leaf{}, false
 	}
+	of.Clear = true
 	return b.pages.Apart(at, of), true
 }
 
@@ -274,6 +280,8 @@ func (b *Book) leaf(at leaves.Link, d leaves.Reckoner) (leaves.Leaf, bool) {
 		return b.past(at, d)
 	case Laboratory:
 		return b.laboratory(at, d)
+	case Mine:
+		return b.ours(at)
 	}
 	return leaves.Leaf{}, false
 }
@@ -330,8 +338,8 @@ func (b *Book) tell(refs ...told.Ref) (out []string) {
 }
 
 // laid is the page of a thing with its picture and its words in one column and what is known of it in the other;
-// ways are where it leads besides what the data says.
-func (b *Book) laid(t *almanac.Thing, out leaves.Leaf, known []leaves.Block, ways ...told.Ref) leaves.Leaf {
+// it leads to first, then to what the data says and to ways.
+func (b *Book) laid(t *almanac.Thing, out leaves.Leaf, known []leaves.Block, first []leaves.Button, ways ...told.Ref) leaves.Leaf {
 	var left []leaves.Block
 	if len(t.Photographs) > 0 {
 		left = b.pages.Shot(t.Photographs[0], 300, 760, 1)
@@ -346,13 +354,13 @@ func (b *Book) laid(t *almanac.Thing, out leaves.Leaf, known []leaves.Block, way
 		}
 		known = append(known, leaves.Told{Parts: parts})
 	}
-	var see []told.Ref
-	for _, r := range append(slices.Clone(t.See), ways...) {
-		if !slices.Contains(see, r) {
-			see = append(see, r)
-		}
+	see := leaves.See{Ways: first}
+	for _, block := range b.pages.See("", append(slices.Clone(t.See), ways...)...) {
+		see.Ways = append(see.Ways, block.(leaves.See).Ways...)
 	}
-	known = append(known, b.pages.See("", see...)...)
+	if len(see.Ways) > 0 {
+		known = append(known, see)
+	}
 	if len(left) == 0 {
 		return both(out, known...)
 	}

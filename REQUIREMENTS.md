@@ -25,7 +25,7 @@ Two phases. **Both are in scope.** Each phase ends in a release; work on the nex
 | Phase | Release | Subjects |
 |---|---|---|
 | 1 | 1.0.0 | World, Distilleries, Grain to glass, Stills, Casks, Time in wood, Science, Nose and glass, Kinds and laws, Barnard's round, History, Laboratory (diluting, strength and proof, volumes, wood to a litre, a year in the store); handwritten notes, a distillery of the day |
-| 2 | 1.1.0 | My whisky: the reader's own tasting notes, visits and bottles, side by side; a copy of it all out and in. Nothing of it is drawn yet |
+| 2 | 1.1.0 | My whisky: the reader's own tasting notes, visits and bottles, side by side and on a map; a copy of it all out and in |
 
 Waits, for a later release than 1.0.0:
 
@@ -38,8 +38,8 @@ Waits, for a later release than 1.0.0:
 Out of scope (decided, not deferred):
 
 - How to distil at home: no page gives a measure, a joint, a heat, a time or a strength of a still.
-- Invitations to drink, targets, tallies, streaks, scores or reminders. Statements about health, how much to drink or how drunk somebody is.
-- What to buy, where to buy it, what it costs, what it is worth; investing or trading.
+- Invitations to drink, targets, tallies, streaks, scores of the app's own or reminders. Statements about health, how much to drink or how drunk somebody is.
+- What to buy, where to buy it, what it costs, what it is worth; investing or trading. The reader may write down what was paid, in words (FR-096).
 - A complete list of the whiskies of the world or of any one distillery.
 - Predicting a taste, a quality or a time in the cask from a number.
 - Notes on taste written by makers or sellers; the flavour wheels of others.
@@ -55,7 +55,7 @@ Out of scope (decided, not deferred):
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
 | Subject | One part of the app, with a tile of its own on the front page |
-| Label | What stands behind what is showing: Sources (words and figures of a named source), Measured (values a named study published), Worked out (the app's own arithmetic) or Schematic (a drawing that explains, not to scale) |
+| Label | What stands behind what is showing: Sources (words and figures of a named source), Measured (values a named study published), Worked out (the app's own arithmetic), Schematic (a drawing that explains, not to scale) or Yours (what the reader wrote down) |
 | Whisky, whiskey | The app writes whisky; it writes whiskey where the maker or the country writes it so |
 | Distillery | A place with a page of its own in Wikipedia that makes whisky or has made it |
 | State | What the page of a distillery said on the day it was read: working, closed or not known |
@@ -160,7 +160,7 @@ InkWhisky shall show a front page with one tile for each subject in that release
 Acceptance: 1.0.0 shows twelve tiles; 1.1.0 shows thirteen, My whisky among them.
 
 **FR-002 Label of a page** (Must, phase 1)
-InkWhisky shall show on every page but the front page the word Sources, Measured, Worked out or Schematic for what is showing.
+InkWhisky shall show on every page but the front page the word Sources, Measured, Worked out, Schematic or Yours for what is showing.
 Acceptance: inspection of the golden images of every subject in both layouts.
 
 **FR-003 Credit** (Must, phase 1)
@@ -582,12 +582,14 @@ Each page is drawn in both layouts for the user's approval before it is built. F
 
 **FR-095 A note on a whisky** (Must, phase 2)
 When the reader writes down a whisky, InkWhisky shall keep it by hand first, by keys where wanted: name, distillery, strength, what was seen, smelled
-and tasted, with the words of FR-067 to choose from and the reader's own beside them. Stars are given only if wanted.
-Acceptance: an entry is there after a restart; an update of the app leaves it as it was.
+and tasted, with the words of FR-067 to choose from and the reader's own beside them, the glass, the water and the day. A rating is given only if wanted. The distillery is chosen by its first letter or
+written in.
+Acceptance: an entry is there after a restart; an update of the app leaves it as it was; a rating nobody gave is never shown as a low one; writing done after a page was drawn outlasts a tap on it.
 
 **FR-096 A visit and a bottle** (Must, phase 2)
-When the reader writes down a visit or a bottle, InkWhisky shall keep it apart from the notes; it shall never count what was drunk.
-Acceptance: no page shows a total of drinks, a target, a streak or a reminder.
+When the reader writes down a visit or a bottle, InkWhisky shall keep it apart from the notes; it shall never count what was drunk. A bottle is closed, open or empty as the reader says; what
+was paid for it is free words. The page of a visit shows what InkWhisky holds of the distillery apart from what the reader wrote.
+Acceptance: no page shows a total of drinks, a target, a streak or a reminder; none says how much is left in a bottle.
 
 **FR-097 Mine side by side** (Must, phase 2)
 When the reader chooses two or three entries, InkWhisky shall show them side by side; what one of them lacks reads "not written down".
@@ -609,6 +611,14 @@ Acceptance: "No" leaves the file as it was.
 **FR-101 An entry that cannot be saved** (Must, phase 2; the failure path of FR-095 and FR-096)
 If an entry cannot be saved, then InkWhisky shall say so and keep what was entered on the screen.
 Acceptance: with the folder read-only, the words are shown.
+
+**FR-102 My map** (Must, phase 2)
+When the reader opens My map, InkWhisky shall mark every distillery that a visit or a note of the reader's names, with one shape for a visit, one for a note and one for both; it shall list them beside the map.
+Acceptance: a distillery whose place is not known stands in the list with no mark; the numbers on the map are those of the rows beside it.
+
+**FR-103 Yours on a distillery** (Must, phase 2)
+When the reader taps Yours on the page of a distillery, InkWhisky shall show all of the reader's notes, visits and bottles that name it. What is begun there has its name already.
+Acceptance: a visit begun on the page of Dallas Dhu names Dallas Dhu.
 
 ### 3.15 Non-functional requirements
 
@@ -698,7 +708,7 @@ changed: FR-062 and FR-065.
 | Plan | Here | Why |
 |---|---|---|
 | Amber, copper, antique oak and cream | Pure colours on white | Muted shades read as grey on this panel |
-| Thirteen sections with Discover and Settings | Twelve tiles on a front page with the distillery of the day; Find, Bookmarks and About these figures from every page | As the other apps |
+| Thirteen sections with Discover and Settings | Twelve tiles, thirteen with My whisky, on a front page with the distillery of the day; Find, Bookmarks and About these figures from every page | As the other apps |
 | Atlas of 8 to 12 countries and 20 to 30 distilleries | 23 countries and 339 distilleries | The free data is wider than was hoped, though not so deep |
 | 40 to 60 expressions, each with casks, age, mash and variants | 759 registered names on their distillery's page, with strength alone | No free source gives casks, mash or filtration bottle by bottle |
 | Filters by grain, peat, age, cask and strength | Sorting by name, place, founding, stills and state; bottlings by strength, name and age | Most of the filters would search empty fields |
@@ -714,7 +724,8 @@ changed: FR-062 and FR-065.
 | History of each rule | The law as read, with its date | The older texts were not read |
 | Original prose | Sentences of the sources, unchanged | No text written by AI |
 | Journal in the first run of phases | A release of its own, straight after | The book need not wait for it |
-| What a bottle cost, wishlist, favourites | Left out; Bookmarks keep a page | A price invites a valuation; a wishlist invites a purchase |
+| What a bottle cost | The reader's own words, never added up | A sum invites a valuation |
+| Wishlist, favourites | Left out; Bookmarks keep a page | A wishlist invites a purchase |
 
 ## Appendix B: Questions that were open
 
@@ -816,4 +827,12 @@ changed: FR-062 and FR-065.
 | FR-089 | `application`: `TestVolumes`; `domain/strength`: `TestVolumes` |
 | FR-090 | `application`: `TestWoodToALitre`; `domain/barrels`: `TestHolding` |
 | FR-091 | `application`: `TestAYearInTheStore`; `domain/barrels`: `TestShare` |
-| FR-095 to FR-101 | none yet: phase 2 |
+| FR-095 | `application`: `TestThePageMyWhiskyOpensOn`, `TestANoteIsWrittenDown`, `TestTheWordsOfANote`, `TestMoreWordsThanRoom`, `TestALongNameOverItsPages`, `TestWhichDistillery`; `TestEntriesAfterARestart` in the shared `infrastructure/records` |
+| FR-096 | `application`: `TestAVisit`, `TestABottle`, `TestTheShelf`, `TestMyWhiskyCountsNothing` |
+| FR-097 | `application`: `TestMineSideBySide`, `TestAGlassKeepsToItsRoom` |
+| FR-098 | `application`: `TestACopyOutAndIn`; `TestCopies` in the shared `infrastructure/records` |
+| FR-099 | `application`: `TestACopyOutAndIn`; `tests/fit`: `TestThePagesUnderWayFit`; `TestCopiesThatAreBroken` in the shared `infrastructure/records` |
+| FR-100 | `application`: `TestDeletingANote`; `TestDeleting` in the shared `application/diary` |
+| FR-101 | `application`: `TestWhatCouldNotBeRead`; `tests/fit`: `TestThePagesUnderWayFit`; `TestASaveThatFails` in the shared `application/diary` |
+| FR-102 | `application`: `TestMyMap`, `TestACrowdedMap` |
+| FR-103 | `application`: `TestYoursOnADistillery` |

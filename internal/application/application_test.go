@@ -124,7 +124,7 @@ func every(t *testing.T, at leaves.Link, puts ...leaves.Preset) (out []leafkit.P
 func drawnWith(change func(*application.Held), at leaves.Link, puts ...leaves.Preset) string {
 	h := testkit.Fresh()
 	change(&h)
-	b := application.New(h, testkit.Now)
+	b := testkit.Over(h)
 	set := dials.Set{}
 	for _, p := range puts {
 		set = b.Rack().With(set, p.Dial, p.To)
@@ -141,7 +141,7 @@ type few struct{ *application.Book }
 
 func (f few) Leaf(at leaves.Link, set dials.Set) (leaves.Leaf, bool) {
 	const two = "ardbeg-distillery,lagavulin-distillery"
-	if at.View == "pick" && at.ID != two {
+	if at.Subject == application.Distilleries && at.View == "pick" && at.ID != two {
 		at = leaves.At(application.Distilleries, application.CompareView, two)
 	}
 	return f.Book.Leaf(at, set)
@@ -197,13 +197,13 @@ func wikipedias() map[string]bool {
 	return all
 }
 
-// FR-001, FR-019: twelve subjects under the distillery of the day, which is another one every day until each has come
+// FR-001, FR-019: thirteen subjects under the distillery of the day, which is another one every day until each has come
 // once.
 func TestTheFrontPage(t *testing.T) {
 	t.Parallel()
 	b := testkit.Book()
 	front := b.Front()
-	if len(front.Tiles) != 12 || len(b.Subjects()) != 12 {
+	if len(front.Tiles) != 13 || len(b.Subjects()) != 13 {
 		t.Errorf("%d tiles", len(front.Tiles))
 	}
 	for i, tile := range front.Tiles {
@@ -211,7 +211,7 @@ func TestTheFrontPage(t *testing.T) {
 			t.Errorf("the tile %d is %q, %q", i, tile.Name, tile.Count)
 		}
 	}
-	holds(t, leafkit.Of(front), "23 countries", "339 distilleries", "8 steps", "186 subjects", "93 words", "34 kinds", "89 moments", "five instruments")
+	holds(t, leafkit.Of(front), "23 countries", "339 distilleries", "8 steps", "186 subjects", "93 words", "34 kinds", "89 moments", "five instruments", "yours to write")
 	days, seen := testkit.Fronts(), map[leaves.Link]bool{}
 	for i, f := range days {
 		if f.Picture.Key == "" || seen[f.Link] {

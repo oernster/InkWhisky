@@ -22,6 +22,10 @@ are the golden images in `cmd/screenshot/testdata`, one for each layout.
 | I-12 | The sums of the laboratory hold and refuse what cannot be | `TestThin`, `TestProofs`, `TestVolumes` and `TestTogether` in `internal/domain/strength`; `TestHolding` and `TestShare` in `internal/domain/barrels` |
 | I-13 | A photograph that is not the one chosen or whose licence does not let it be passed on stops the packing | `TestEachPartFindsItsFault` in `cmd/packwhisky` |
 | I-14 | A drawing of a still carries no measure, heat, time or strength; the pages of distilling have no chart | `TestTheStills`, `TestTheSteps` and `TestNoChartOfAStill` in `internal/application` |
+| I-15 | What the reader writes down is kept until the reader deletes it; what cannot be saved stays on the page and is said to be unsaved | the shared `application/diary` tests (`TestDeleting`, `TestASaveThatFails`); `TestEntriesAfterARestart` in the shared `infrastructure/records` |
+| I-16 | No page of the reader's own counts what was drunk, sets a target or reminds; how full a bottle is stands nowhere | `TestMyWhiskyCountsNothing`, `TestTheShelf` in `internal/application` |
+| I-17 | A tap that changes an entry changes it as it is now, not as it was when the page was drawn | `TestTheWordsOfANote` in `internal/application` |
+| I-18 | Pages may be drawn at the same time: no drawing keeps anything between two of them | `TestPagesAreDrawnAtOnce`, `TestDrawingsAreMadeAtOnce` in `tests/fit` |
 
 ## 2. Layers
 
@@ -78,19 +82,31 @@ A distillery is two records by one name: a thing of the almanac, with its words 
 what can be counted, sorted or put on a map. `State` carries the day it was read. A distillery whose place no source gives has none, so
 no map can mark it by mistake.
 
-### 3.5 The loop
+### 3.5 My whisky
+
+What the reader writes down is a `record.Entry` of the shared module: a sort, a number never given again and its fields. `application/mine.go` says which sorts InkWhisky
+keeps, a note, a visit and a bottle, with the fields of each; the shared `application/diary` writes, changes, deletes and copies them. The pages that only InkWhisky has are in
+files of their own: `minehome.go`, `mynote.go`, `myvisit.go`, `mybottles.go`, `mymap.go` and `mytogether.go`.
+
+An entry names its distillery as words. Where they are the name of one held here, the page shows what the app knows of it apart from what the reader wrote and the map has a place for it; any other name stands in the list alone.
+A tap that changes an entry is a `leaves.Write`. It reads the entry anew before it changes it (`changes` in `mine.go`), since the pen may have written since the page was drawn. One that only leads on is a `leaves.To`, so the
+walk through every page changes nothing.
+
+### 3.6 The loop
 
 One goroutine, the shared `ui/atlas/loop`, owns the desk and the screen. A page records the
 places on it that answer a tap as it draws them, so what is drawn and what answers cannot
 differ. An act on a page is a link to another place, a setting changed or both; no subject has code of its own for a tap.
 
-### 3.6 What is kept
+### 3.7 What is kept
 
 | File | Holds |
 |---|---|
 | `~/.config/inkwhisky/state.json` | the bookmarks, the order of the notes, the pens as they were last left |
 | `~/.config/inkwhisky/instruments.json` | the settings of the instruments and how the lists are sorted |
 | `~/.config/inkwhisky/notes/` | one file for each thing written about |
+| `~/.config/inkwhisky/journal.json` | the reader's own entries, handwriting included |
+| `~/inkwhisky-journal/` | a folder for each day's copy: `entries.json`, `notes.csv`, `visits.csv` and `bottles.csv` |
 | `~/.cache/inkwhisky/articles/` | one file an article, with an index |
 | `~/.cache/inkwhisky/pictures/` | each picture as fetched |
 
@@ -105,6 +121,7 @@ cannot be read are moved aside and kept.
 | `domain/dates`, `infrastructure/clock` | the day and the distillery that has its turn on it |
 | `domain/almanac`, `infrastructure/compendium`, `application/compendium` | things, moments, people and warnings: held, read, held to their sources and shown; the outlines an app draws |
 | `domain/dials` | the settings of an instrument and the sorting of a list |
+| `domain/record`, `domain/ink`, `application/diary`, `infrastructure/records` | the reader's own entries: what one holds, its handwriting, its pages, its file and its copies |
 | `domain/molecules` | the atoms and bonds of a molecule |
 | `application/leaves`, `ui/leaf` | pages as data; the one painter of them; the desk over them |
 | `infrastructure/sources`, `photographs`, `answers`, `pace` | holding the data to its sources and making the photographs |
@@ -121,7 +138,7 @@ cannot be read are moved aside and kept.
 
 | Decision | Chosen | Rejected | Why |
 |---|---|---|---|
-| A page | data, laid out by one painter | a layout and a painter for each page | some sixty kinds of page in two layouts would be more than a hundred pieces of drawing to keep in step |
+| A page | data, laid out by one painter | a layout and a painter for each page | each kind of page in two layouts would be two pieces of drawing to keep in step |
 | The state of a distillery | working, closed or not known, each with its day | working unless said otherwise | an old page says nothing of today |
 | A place that no source gives | listed with no mark | a mark on the nearest town | a mark is a statement |
 | The Islands | a customary name, said to be one | a sixth region | the law counts them as Highland |
@@ -133,6 +150,10 @@ cannot be read are moved aside and kept.
 | The law | its own words with the day it was read | a summary | a summary of a law is a claim about it |
 | A bottling | its name and strength as registered | a label or a price | the register is the only free source of them; a price invites a purchase |
 | Words for a nose | a list in groups | a wheel | the wheels are not free |
+| How a bottle of the reader's is | open, closed or empty, as the reader says | how much is left | a level that falls is a tally of drinking |
+| Notes side by side | the words that more than one of them has stand out | a mark for how alike they are | such a figure would be a verdict of the app's |
+| The distillery of an entry | by its first letter or written in | one list of all | hundreds of names are too many pages to turn |
+| What was paid | the reader's own words | a figure that is added up | a sum invites a valuation |
 | The counts on a page | counted from the data | written down | a distillery added would make them wrong |
 | What has no photograph | a page laid out without one | an empty box or a picture of something else | a picture of something else is a wrong statement |
 | The settings of the instruments | a file of their own | the bookmarks' file | they outlive the app's run, whatever page it was left on |

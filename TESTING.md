@@ -51,7 +51,8 @@ cylinder; a cell of the angels' share is what was printed; a place outside the t
 
 `internal/application`: every page that a tap leads to is there; the worked examples of REQUIREMENTS.md; every sentence has its
 source; no page of the making says a heat or a strength; every molecule has the atoms of its formula; every table shows each value as printed; the
-distillery of the day, each of them once before any comes again.
+distillery of the day, each of them once before any comes again. For My whisky it taps, writes and types as a reader would: a note with its words, a visit, a bottle and how it is, the map, entries
+side by side, a deletion and a copy out and in; no page of it may count or remind.
 
 `internal/infrastructure/packed`: what is built in reads back whole and as many of each as there should be; every
 photograph is there in both sizes; damaged data is refused, each kind of damage by a planted fault. The check before a
@@ -60,7 +61,9 @@ release is held to its 14 days.
 `tests/fit` starts at the front page of every day and goes everywhere a tap leads, in both layouts: nothing may be cut or
 lie on anything else, the fonts must hold every letter, every button must be large enough for a finger and must lead
 somewhere, no two ways on a page may go by one name and Back must be there. Of the pages
-on which another distillery is chosen for a comparison two are walked: with all of them there would be millions. What the loop does for every such app is
+on which another distillery is chosen for a comparison two are walked: with all of them there would be millions. The pages of My whisky are walked with nothing written, with one of each, with some
+months made up, with a visit to every distillery, with very long names, with one unbroken word and with handwriting alone; each page is drawn twice at one time as well. The gate runs without the race
+detector; `go test -race -run AtOnce ./tests/fit` finds what two drawings would share. What the loop does for every such app is
 tested in reMarkablePro-common.
 
 `cmd/screenshot` compares the screens in both layouts with their golden images. Plain

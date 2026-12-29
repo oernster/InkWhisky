@@ -13,7 +13,7 @@ import (
 // fromYear and toYear are the years between which the front page marks the moments.
 const fromYear, toYear = 1500, 2000
 
-// Front is the distillery of the day over the twelve subjects (FR-001, FR-019).
+// Front is the distillery of the day with the subjects (FR-001, FR-019).
 func (b *Book) Front() leaves.Front {
 	f := leaves.Front{Heading: "Distillery of the day", Note: "Yellow: countries with a distillery in this book. " + eachOwn}
 	if ref, of := b.pages.Daily(b.today(), distillery); of != nil {
@@ -29,6 +29,7 @@ func (b *Book) Front() leaves.Front {
 		{count(len(b.Distilleries.Countries()), "countries"), b.worldSign}, {count(len(b.Distilleries), "distilleries"), face("distillery/highland-park-distillery")}, {b.many(step, "steps"), face("step/malting")}, {"copper at work", face("subject/pot-still")},
 		{"oak and coopers", face("subject/stave")}, {"the angels' share", b.shareSign}, {b.many(subject, "subjects"), b.shape(cisLactone)}, {b.many(word, "words"), drawnGlass("glencairn")},
 		{b.many(kind, "kinds"), lawSign}, {"then and now", face("plate/bow-street")}, {count(len(b.Almanac.Moments.All()), "moments"), b.history.Ticks(fromYear, toYear)}, {"five instruments", measure},
+		{"yours to write", leaves.Slip("warm copper,", "pear drops,", "rain outside")},
 	} {
 		f.Tiles = append(f.Tiles, leaves.Tile{Name: subjects[i], Count: d.count, Draw: d.draw})
 	}

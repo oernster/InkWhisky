@@ -3,6 +3,9 @@
 package shot
 
 import (
+	"slices"
+	"strings"
+
 	"remarkablepro-common/application/compendium"
 	"remarkablepro-common/application/leaves"
 	"remarkablepro-common/application/logging"
@@ -19,18 +22,20 @@ import (
 	"inkwhisky/internal/ui/look"
 )
 
-// Screen is a page by the name of its drawing. Do is what is tapped there first, nil for nothing.
+// Screen is a page by the name of its drawing. Over is what the reader has written by then, nil for nothing; Taps
+// are the buttons under the page that are tapped there, one after another.
 type Screen struct {
 	Name string
 	At   leaves.Link
-	Do   []leaves.Act
+	Over *Written
+	Taps []string
 }
 
 // All are the screens that were drawn before the app was written.
 func All(b *application.Book) []Screen {
 	see := func(name, ref string) Screen { return Screen{Name: name, At: b.Leads(data.Ref(ref))} }
 	home := func(name string, s leaves.Subject) Screen { return Screen{Name: name, At: leaves.At(s, "", "")} }
-	return []Screen{
+	return append([]Screen{
 		{Name: "front"},
 		home("world", application.World), see("scotland", "page/scotland"), see("region", "region/speyside"), see("islands", "region/islands"), see("country", "country/japan"),
 		home("distilleries", application.Distilleries), see("sorted", "page/most"), see("talisker", "distillery/talisker-distillery"), see("closed", "distillery/dallas-dhu-distillery"),
@@ -46,7 +51,7 @@ func All(b *application.Book) []Screen {
 		home("history", application.History), see("moment", "moment/nearest-green-is-named"), see("fire", "moment/fire-in-the-liberties-of-dublin"),
 		{Name: "people", At: leaves.At(application.History, compendium.PeopleView, "")}, see("person", "person/taketsuru"), see("customs", "page/customs"), see("custom", "custom/quaich"),
 		home("laboratory", application.Laboratory), see("dilute", "page/dilute"), see("proof", "page/proof"), see("volume", "page/volume"), see("shape", "page/shape"), see("loss", "page/loss"),
-	}
+	}, Mine()...)
 }
 
 // Fresh are the instruments as they first start.
@@ -55,31 +60,51 @@ type Fresh struct{}
 func (Fresh) Read() (application.Settings, error) { return nil, nil }
 func (Fresh) Write(application.Settings) error    { return nil }
 
-// Draw draws every screen over what is built in.
-func Draw(held application.Held, today func() dates.Date, about screens.About, pictures atlas.Pictures, log logging.Logger) ([]shots.Shot, error) {
+// Draw draws the screens over what is built in whose names are wanted. What had no room in one is logged.
+func Draw(held application.Held, today func() dates.Date, about screens.About, pictures atlas.Pictures, log logging.Logger, wants func(name string) bool) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
 	var out []shots.Shot
-	b := application.New(held, today)
 	painters := look.Painters(fonts, about, pictures)
 	for l, p := range map[surface.Layout]*leaf.Painter{surface.Landscape: painters.Landscape, surface.Portrait: painters.Portrait} {
-		for _, s := range All(b) {
-			out = append(out, shots.Of("inkwhisky", s.Name, l, leaf.Shown(s.Desk(b, log), p, "").Frame))
+		for _, s := range All(Over(held, Written{}, today, log)) {
+			if !wants(s.Name) {
+				continue
+			}
+			of := leaf.Shown(s.Desk(held, today, log), p, "")
+			for _, words := range of.Cut {
+				log.Printf("%s, %s: no room for %q", s.Name, l, words)
+			}
+			out = append(out, shots.Of("inkwhisky", s.Name, l, of.Frame))
 		}
 	}
 	return out, nil
 }
 
-// Desk is the app with the screen's page open.
-func (s Screen) Desk(b *application.Book, log logging.Logger) *leaves.Desk {
-	d := leaves.Open(b, Fresh{}, shots.Nowhere[leaves.Page]{}, &shots.Notebooks{}, log)
+// Book is the app over what the reader has written by then.
+func (s Screen) Book(held application.Held, today func() dates.Date, log logging.Logger) *application.Book {
+	over := Written{}
+	if s.Over != nil {
+		over = *s.Over
+	}
+	return Over(held, over, today, log)
+}
+
+// Desk is the screen's own with its page open. It panics where a button to tap is not there: a defect of Taps.
+func (s Screen) Desk(held application.Held, today func() dates.Date, log logging.Logger) *leaves.Desk {
+	d := leaves.Open(s.Book(held, today, log), Fresh{}, shots.Nowhere[leaves.Page]{}, &shots.Notebooks{}, log)
 	if s.At.Subject != 0 {
 		d.Do(leaves.To(s.At))
 	}
-	for _, act := range s.Do {
-		d.Do(act)
+	for _, label := range s.Taps {
+		of, _ := d.Leaf()
+		i := slices.IndexFunc(of.Foot, func(b leaves.Button) bool { return b.Label == label })
+		if i < 0 {
+			panic(strings.Join([]string{s.Name, "has no button", label}, " "))
+		}
+		d.Do(of.Foot[i].Act)
 	}
 	return d
 }

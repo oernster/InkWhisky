@@ -2,14 +2,14 @@
 
 From grain to glass, for the eInk reMarkable Paper Pro device
 
-![The front page in landscape: the distillery of the day beside the twelve subjects](docs/inkwhisky-front-landscape.png)
+![The front page in landscape: the distillery of the day beside the thirteen subjects](docs/inkwhisky-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](docs/inkwhisky-front-portrait.png).*
 
 A companion to whisky. It goes from a field of barley to a cask in a dark store: the malting, the stills, the coopers, what
-eight years in wood do to a spirit, the laws that say what may be called whisky and a history told plainly. Everything but the
-full articles is built in, so that part needs no network.
+eight years in wood do to a spirit, the laws that say what may be called whisky and a history told plainly. My whisky is for what
+you tasted, where you went and what stands on your shelf. What is built in needs no network; a full Wikipedia article is fetched only when you ask for one.
 
 > **Commercial licences available.** InkWhisky is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -22,14 +22,18 @@ full articles is built in, so that part needs no network.
 
 Anyone with a reMarkable Paper Pro in developer mode, with xovi and AppLoad, who
 wonders how whisky is made, where it comes from and how its distilleries rose and fell. Somebody who never drinks loses nothing: every
-page can be read without a glass.
+page can be read without a glass; a visit or a bottle that was a gift can be written down as well as a taste.
+
+![My whisky in landscape: notes and visits in a list with their days and ratings, beside three bottles on a shelf, two open and one closed](docs/screens/inkwhisky-mine-landscape.png)
+
+*My whisky, with entries made up for the picture.*
 
 ## Who it is not for
 
 - An unmodified tablet.
 - Anyone who wants to distil: no page gives a measure, a heat, a time or a strength of a still.
-- Anyone who wants to choose what to buy: there is no price, no score and no verdict on a distillery or a bottle.
-- Anyone who wants advice on health or on how much to drink: the app gives none and invites nobody to drink.
+- Anyone who wants to choose what to buy: InkWhisky gives no price, no score and no verdict on a distillery or a bottle. The only ratings and prices are those you write down yourself.
+- Anyone who wants advice on health or on how much to drink: the app gives none and invites nobody to drink. It adds up nothing you drank.
 - Anyone who wants to be told when a cask is ready or how it will taste: its laboratory does arithmetic and foretells nothing.
 
 ## What it does
@@ -47,6 +51,9 @@ page can be read without a glass.
 - **Barnard's round:** 12 engravings from the 1880s, some beside a photograph of our time.
 - **History:** 89 dated moments, 25 people and 27 customs. Slavery is told plainly.
 - **Laboratory:** diluting, strength and proof, volumes, wood to a litre and a year in the store.
+- **My whisky:** your own, by hand or by keys. A note keeps what you saw, smelled and tasted, with words chosen from the 93, its glass, its water and a rating if you want one.
+  A visit stands beside what InkWhisky holds of the distillery. A bottle stands on your shelf, open, closed or empty as you say; how much is left is never drawn. A map shows the distilleries you wrote of.
+  Set two or three notes, visits or bottles side by side. One button writes a copy of it all on the tablet; it can be brought in again.
 - **Distillery of the day** on the front page.
 - **Find** any of them by name, then by the words told of it, accents or not.
 - **Notes by hand** about any one of them.
@@ -55,14 +62,16 @@ page can be read without a glass.
 - **Bookmarks** keep a page to come back to.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
-Every page says what stands behind it: Sources, Measured, Worked out or Schematic. What no source gives is
-written "not known" or left out.
+Every page says what stands behind it: Sources, Measured, Worked out, Schematic or Yours. What no source gives is
+written "not known" or left out. What you did not write down reads "not written down".
+
+What you write in My whisky is kept until you delete it. InkWhisky does not check it. It does not run while it is closed, so it reminds you of nothing. You write the name of a whisky yourself: a note cannot be begun from one of the 759 bottlings. A copy holds no page of Notes.
 
 What it leaves out: a distillery with no page in Wikipedia has none here, so the list shows who writes for Wikipedia as much as where
 whisky is made. Of 106 of the 339 no source says whether they work. The bottlings are those registered for sale in one state of the United
 States. The table of the angels' share was measured with rum in Cuba, not with whisky. Each page says so where it matters.
 
-It asks for no account and uses no AI. Nothing leaves the tablet but the
+It asks for no account and uses no AI. Nothing you enter leaves the tablet. Nothing leaves it but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks.
 
@@ -129,6 +138,14 @@ After a reMarkable software update, AppLoad has to be
 ./test.sh
 ```
 
+## More screens
+
+- [A note by hand](docs/screens/inkwhisky-mine-note-portrait.png)
+- [The words of a note over its glass](docs/screens/inkwhisky-mine-words-landscape.png)
+- [The shelf](docs/screens/inkwhisky-mine-shelf-landscape.png)
+- [My map](docs/screens/inkwhisky-mine-map-landscape.png)
+- [Notes side by side](docs/screens/inkwhisky-mine-side-landscape.png)
+
 ## Documents
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
@@ -139,11 +156,11 @@ After a reMarkable software update, AppLoad has to be
 
 ## Room on the tablet
 
-InkWhisky takes about 53 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
+InkWhisky takes about 54 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
 
 Each Wikipedia article you open is kept with its pictures and is not in that figure. The few measured across these apps took 0.5 to 4 MB each. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open; nor can what you write be saved. If you mean to read a lot, about 500 MB free is a sensible amount: room for more than a hundred at the larger size.
 
-To clear only the saved articles, open InkFoundry 1.13.0 or later, press More beside the app, then Clear what it saved; the button shows once there is enough to be worth it. Your handwritten notes, bookmarks and settings stay. Reading an article again then needs Wi-Fi, since it is fetched afresh.
+To clear only the saved articles, open InkFoundry 1.13.0 or later, press More beside the app, then Clear what it saved; the button shows once there is enough to be worth it. Your handwritten notes, My whisky, bookmarks and settings stay. Reading an article again then needs Wi-Fi, since it is fetched afresh.
 
 ## Supporting the project
 

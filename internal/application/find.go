@@ -23,6 +23,9 @@ func (b *Book) FindTitle() string { return "Find anything in InkWhisky" }
 
 // Entries are what Find finds under a subject (FR-014).
 func (b *Book) Entries(of leaves.Subject) []leaves.Entry {
+	if of == Mine {
+		return b.mine.Entries()
+	}
 	things := b.pages.Entries(finds[of]...)
 	for i := range things {
 		things[i].Within = b.Almanac.One(told.Ref(things[i].Key)).Says()

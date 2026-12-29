@@ -249,7 +249,7 @@ func (b *Book) gathered(sort string, t *almanac.Thing, of trade.List, from int, 
 	}
 	wide, tall := 290, 220
 	if part.Pages > 1 {
-		wide, tall = 150, 150
+		wide, tall = 150, 135
 	}
 	shots := func(low int) []leaves.Block {
 		if len(ids) == 0 {

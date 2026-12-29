@@ -20,9 +20,14 @@ func TestTheScreensMatchTheirGoldens(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	shots, err := shot.Draw(testkit.Held(), testkit.Now, about, atlas.Pictures{Read: commonkit.Picture, Log: &commonkit.Log{}}, &commonkit.Log{})
+	log := &commonkit.Log{}
+	every := func(string) bool { return true }
+	shots, err := shot.Draw(testkit.Held(), testkit.Now, about, atlas.Pictures{Read: commonkit.Picture, Log: log}, log, every)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if log.Says("no room") {
+		t.Error(log)
 	}
 	for _, s := range shots {
 		t.Run(s.Name, func(t *testing.T) {
@@ -36,7 +41,7 @@ func TestTheScreensMatchTheirGoldens(t *testing.T) {
 func TestEveryScreenHasItsPage(t *testing.T) {
 	t.Parallel()
 	for _, s := range shot.All(testkit.Book()) {
-		if _, has := testkit.Book().Leaf(s.At, nil); has == (s.Name == "front") {
+		if _, has := s.Book(testkit.Held(), testkit.Now, &commonkit.Log{}).Leaf(s.At, nil); has == (s.Name == "front") {
 			t.Errorf("%s opens %v: %v", s.Name, s.At, has)
 		}
 	}

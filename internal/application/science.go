@@ -133,7 +133,7 @@ func (b *Book) subject(id string) (leaves.Leaf, bool) {
 		i := slices.IndexFunc(b.Crops, func(c Crop) bool { return c.Grain == id })
 		compare := leaves.Button{Label: "Compare", Act: leaves.To(leaves.At(Grain, cropsView, ""), leaves.Preset{Dial: oneDial, To: i}, leaves.Preset{Dial: otherDial, To: (i + 1) % len(b.Crops)})}
 		out := leaves.Leaf{Title: t.Name, Kind: compendium.Sourced, Credit: b.pages.Credit(t.Words, t.Photographs[:min(1, len(t.Photographs))]...) + " Harvest: " + fao + ".", Middle: group, Foot: []leaves.Button{compare}}
-		return b.own(subject, t, list, b.laid(t, out, grown)), true
+		return b.own(subject, t, list, b.laid(t, out, grown, nil)), true
 	}
 	return b.thing(subject, id, list, func(t *almanac.Thing, p *compendium.Page) {
 		p.Facts = [][2]string{{"Group", t.Group}}

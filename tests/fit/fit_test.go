@@ -4,6 +4,7 @@ package fit
 import (
 	"testing"
 
+	"remarkablepro-common/application/diary"
 	"remarkablepro-common/application/leaves"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/testkit/atlaskit"
@@ -24,12 +25,14 @@ const leastPages = 1000
 // such a list, so with all of them there would be millions of pages.
 var picked = map[string]bool{"ardbeg-distillery,lagavulin-distillery": true, "ardbeg-distillery,lagavulin-distillery,laphroaig-distillery": true}
 
-func overAgain(at leaves.Link) bool { return at.View == "pick" && !picked[at.ID] }
+func overAgain(at leaves.Link) bool {
+	return at.Subject == application.Distilleries && at.View == "pick" && !picked[at.ID]
+}
 
 // FR-005, FR-015, FR-018, NFR-LEGIBLE-001: every page in both layouts holds its words, none is a dead end and
 // nothing leads to nowhere.
 func TestEveryPageFits(t *testing.T) {
-	leafkit.Crawl{Book: testkit.Book(), Name: application.Name, Motto: application.Motto, Kinds: []string{"Sources", "Measured", "Worked out", "Schematic"}, Least: leastPages, Fronts: testkit.Fronts(), Leaves: overAgain}.Everywhere(t)
+	leafkit.Crawl{Book: testkit.Book(), Name: application.Name, Motto: application.Motto, Kinds: []string{"Sources", "Measured", "Worked out", "Schematic", diary.Yours}, Least: leastPages, Fronts: testkit.Fronts(), Leaves: overAgain}.Everywhere(t)
 }
 
 // FR-004: what About says of the app and its sources ends above Back, with a blank strip between them.
