@@ -71,7 +71,7 @@ What it leaves out: a distillery with no page in Wikipedia has none here, so the
 whisky is made. Of 106 of the 339 no source says whether they work. The bottlings are those registered for sale in one state of the United
 States. The table of the angels' share was measured with rum in Cuba, not with whisky. Each page says so where it matters.
 
-It asks for no account and uses no AI. Nothing you enter leaves the tablet. Nothing leaves it but the
+It asks for no account and has no active AI in the software. Nothing you enter leaves the tablet. Nothing leaves it but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks.
 
